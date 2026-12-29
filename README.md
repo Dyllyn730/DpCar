@@ -1,5 +1,8 @@
 # DPCar
 
+> 本仓库基于 [nuking303/DPcar](https://github.com/nuking303/DPcar) v0.1.7，新增**画面缩放**（设置 → 图形 → 「投屏界面大小（HiCar）」，档位 100 / 85 / 75 / 65 / 125 / 150）。
+> 放大档优先只提高声明给手机的 DPI、画布保持原生尺寸，画面不拉伸；保底码率 125% → 12 Mbps、150% → 15 Mbps。
+
 **DPCar** 是一个运行在 **Android 车机端** 的手机投屏接收端：把 CarLink（ICCOA CarLink，小米 CarWith / OPPO Car+ / vivo Jovi InCar）、HiCar、CarLife+、CarPlay 等手机原生车联能力接到车机大屏上。手机端不需要额外安装 App，不依赖浏览器，也不要求车机 root。
 
 - 当前版本：**0.1.7**（versionCode 8）
