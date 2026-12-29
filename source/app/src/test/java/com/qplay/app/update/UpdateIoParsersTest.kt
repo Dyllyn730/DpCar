@@ -70,7 +70,7 @@ class UpdateIoParsersTest {
     fun `apk file name guard rejects traversal and junk`() {
         assertEquals(
             "MiAuto-0.1.10.1.apk",
-            apkFileName("https://github.com/nuking303/DPcar/releases/download/v0.1.10.1/MiAuto-0.1.10.1.apk")
+            apkFileName("https://github.com/Dyllyn730/DpCar/releases/download/v0.1.10.1/MiAuto-0.1.10.1.apk")
         )
         assertEquals("MiAuto-0.1.10.1.apk", apkFileName("https://github.com/x/y/MiAuto-0.1.10.1.apk?token=abc"))
         assertNull(apkFileName("https://github.com/x/../../etc/passwd"))

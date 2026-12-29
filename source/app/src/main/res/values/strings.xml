@@ -443,7 +443,7 @@
     <string name="cast_hevc">H.265 (HEVC) video</string>
     <string name="cast_hevc_description">Ask the phone for H.265: lower bitrate at the same quality. Turn off if the head unit struggles decoding HEVC. Restart the app to take effect.</string>
     <string name="hicar_ui_scale">Cast UI size (HiCar)</string>
-    <string name="hicar_ui_scale_description">Size of the phone UI shown on the head unit. Below 100% fits more on one screen; 125% / 150% enlarges icons and text (canvas stays native when possible, so it stays sharp). Takes effect on the next connection.</string>
+    <string name="hicar_ui_scale_description" formatted="false">Size of the phone UI shown on the head unit. Below 100% fits more on one screen; 125% / 150% enlarges icons and text (canvas stays native when possible, so it stays sharp). Takes effect on the next connection.</string>
     <string name="hicar_ui_scale_saved">Saved. Takes effect on the next connection.</string>
     <string name="save">Save</string>
     <string name="save_and_restart">Save (Reconnect needed)</string>
@@ -528,7 +528,7 @@
     <!-- 0.7.14 dual-QR dialog (layout cannot take format args; use the no-arg variant). -->
     <string name="update_qr_message">Scan a QR code with your phone to open the download page and get the APK, then install it on the car via USB drive or ADB. If the car has good network, tap Download and install directly (the app closes during installation — just open it again afterwards).</string>
     <string name="update_qr_github_label">GitHub releases</string>
-    <string name="update_qr_github_url">github.com/nuking303/DPcar/releases</string>
+    <string name="update_qr_github_url">github.com/Dyllyn730/DpCar/releases</string>
     <string name="update_download">Download and install</string>
     <string name="update_later">Later</string>
     <string name="update_release_page">Release page</string>
@@ -550,7 +550,7 @@
     <string name="support_open_issues">Open the GitHub issues page</string>
     <string name="support_scan_qr">Or scan this QR code to open the issues list on another device.</string>
     <string name="support_github_account_warning">Note: you need a free GitHub account to create an issue.</string>
-    <string name="github_issues_url" translatable="false">https://github.com/nuking303/DPcar/issues</string>
+    <string name="github_issues_url" translatable="false">https://github.com/Dyllyn730/DpCar/issues</string>
 
     <!-- Reporting rules modal (shown from a button under the QR on the Support screen) -->
     <string name="support_rules_button">Reporting rules</string>

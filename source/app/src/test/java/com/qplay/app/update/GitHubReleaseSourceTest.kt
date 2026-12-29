@@ -27,8 +27,8 @@ class GitHubReleaseSourceTest {
                 "tag_name": "v0.1.0",
                 "draft": false,
                 "assets": [
-                  {"name": "DPcar-0.1.0.apk", "browser_download_url": "https://github.com/nuking303/DPcar/releases/download/v0.1.0/DPcar-0.1.0.apk"},
-                  {"name": "DPcar-0.1.0.apk.sha256", "browser_download_url": "https://github.com/nuking303/DPcar/releases/download/v0.1.0/DPcar-0.1.0.apk.sha256"}
+                  {"name": "DPcar-0.1.0.apk", "browser_download_url": "https://github.com/Dyllyn730/DpCar/releases/download/v0.1.0/DPcar-0.1.0.apk"},
+                  {"name": "DPcar-0.1.0.apk.sha256", "browser_download_url": "https://github.com/Dyllyn730/DpCar/releases/download/v0.1.0/DPcar-0.1.0.apk.sha256"}
                 ]
               }
             ]
@@ -38,8 +38,8 @@ class GitHubReleaseSourceTest {
         assertEquals(1, list.size)
         val r = list[0]
         assertEquals("0.1.0", r.versionName)
-        assertEquals("https://github.com/nuking303/DPcar/releases/download/v0.1.0/DPcar-0.1.0.apk", r.apkUrl)
-        assertEquals("https://github.com/nuking303/DPcar/releases/download/v0.1.0/DPcar-0.1.0.apk.sha256", r.sha256Url)
+        assertEquals("https://github.com/Dyllyn730/DpCar/releases/download/v0.1.0/DPcar-0.1.0.apk", r.apkUrl)
+        assertEquals("https://github.com/Dyllyn730/DpCar/releases/download/v0.1.0/DPcar-0.1.0.apk.sha256", r.sha256Url)
         assertEquals("0.1.0", VersionComparator.max(list)?.versionName)
     }
 
@@ -51,14 +51,14 @@ class GitHubReleaseSourceTest {
               {
                 "tag_name": "v0.2.0",
                 "assets": [
-                  {"name": "DPcar-0.2.0.apk", "browser_download_url": "https://github.com/nuking303/DPcar/releases/download/v0.2.0/DPcar-0.2.0.apk"}
+                  {"name": "DPcar-0.2.0.apk", "browser_download_url": "https://github.com/Dyllyn730/DpCar/releases/download/v0.2.0/DPcar-0.2.0.apk"}
                 ]
               },
               {
                 "tag_name": "v0.1.1",
                 "assets": [
-                  {"name": "DPcar-0.1.1.apk", "browser_download_url": "https://github.com/nuking303/DPcar/releases/download/v0.1.1/DPcar-0.1.1.apk"},
-                  {"name": "DPcar-0.1.1.apk.sha256", "browser_download_url": "https://github.com/nuking303/DPcar/releases/download/v0.1.1/DPcar-0.1.1.apk.sha256"}
+                  {"name": "DPcar-0.1.1.apk", "browser_download_url": "https://github.com/Dyllyn730/DpCar/releases/download/v0.1.1/DPcar-0.1.1.apk"},
+                  {"name": "DPcar-0.1.1.apk.sha256", "browser_download_url": "https://github.com/Dyllyn730/DpCar/releases/download/v0.1.1/DPcar-0.1.1.apk.sha256"}
                 ]
               },
               {

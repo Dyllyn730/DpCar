@@ -18,9 +18,9 @@ class AboutFragment : Fragment() {
 
     companion object {
         /** DPCar 仓库（GitHub）：源码、Issues 与 Release 都指向这里。 */
-        private const val REPO_URL = "https://github.com/nuking303/DPcar"
+        private const val REPO_URL = "https://github.com/Dyllyn730/DpCar"
         /** 问题反馈（GitHub Issues）。 */
-        private const val ISSUES_URL = "https://github.com/nuking303/DPcar/issues"
+        private const val ISSUES_URL = "https://github.com/Dyllyn730/DpCar/issues"
     }
 
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View {

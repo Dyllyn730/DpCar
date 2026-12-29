@@ -237,7 +237,7 @@
     <string name="cast_hevc">H.265（HEVC）视频编码</string>
     <string name="cast_hevc_description">请求手机使用 H.265：同画质更省带宽。车机解码吃力时可关闭（回到 H.264）。重启应用后生效。</string>
     <string name="hicar_ui_scale">投屏界面大小（HiCar）</string>
-    <string name="hicar_ui_scale_description">手机界面投到车机上的大小。100% 以下一屏放得下更多内容；125% / 150% 把图标和文字放大（优先只提声明 DPI、画布保持原生，画面不拉伸不发糊）。下次连接后生效。</string>
+    <string name="hicar_ui_scale_description" formatted="false">手机界面投到车机上的大小。100% 以下一屏放得下更多内容；125% / 150% 把图标和文字放大（优先只提声明 DPI、画布保持原生，画面不拉伸不发糊）。下次连接后生效。</string>
     <string name="hicar_ui_scale_saved">已保存，下次连接后生效。</string>
     <string name="save">保存</string>
     <string name="save_and_restart">保存 (需要重新连接)</string>
@@ -879,7 +879,7 @@
     <string name="playback_focus_mode_always_hint">Android Auto 播放时始终暂停其他音频。如果开启蓝牙后音乐在一两秒内停止，请切回自动模式。</string>
     <string name="playback_focus_mode_never_hint">从不更改系统音频焦点。车机上的其他音频可能与 Android Auto 同时播放。</string>
     <string name="playback_focus_mode_static_hint">启用固定音频焦点后，此设置从手机连接起持续整个会话，而非仅在播放音频时生效。</string>
-    <string name="github_issues_url">https://github.com/nuking303/DPcar/issues</string>
+    <string name="github_issues_url">https://github.com/Dyllyn730/DpCar/issues</string>
     <string name="support_rules_english_title">All posts in English</string>
     <string name="boot_loop_paused_title">无线启动已暂停</string>
     <string name="boot_loop_paused_generic">设备连续三次在 DPcar 启动无线连接后不久重启，因此本次未启用无线连接。USB 仍可使用。打开应用可重新启用无线连接。</string>
@@ -1091,7 +1091,7 @@
     <!-- 0.7.14 双二维码对话框（布局里无法带 format 参数，用无参版本） -->
     <string name="update_qr_message">手机扫码打开下载页下载 APK，拷到 U 盘或用 ADB 装回车机；车机网络好也可直接点「下载并安装」（安装中应用会关闭，装好重新打开即可）。</string>
     <string name="update_qr_github_label">GitHub 下载页</string>
-    <string name="update_qr_github_url">github.com/nuking303/DPcar/releases</string>
+    <string name="update_qr_github_url">github.com/Dyllyn730/DpCar/releases</string>
     <string name="update_download">下载并安装</string>
     <string name="update_later">稍后</string>
     <string name="update_release_page">Release 页面</string>

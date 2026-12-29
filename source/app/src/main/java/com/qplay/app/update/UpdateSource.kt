@@ -85,7 +85,7 @@ internal object HttpSupport {
 }
 
 /**
- * DPCar 0.1.0：GitHub Releases 数据源（仓库 nuking303/DPcar）。
+ * DPCar 0.1.0：GitHub Releases 数据源（仓库 Dyllyn730/DpCar）。
  *
  * 无鉴权调用 GitHub REST `repos/{owner}/{repo}/releases`（公开仓库 60 次/小时/IP）。
  * 资产命名约定：`DPcar-{版本}.apk` + 同名 `.sha256`；两者都存在的 release 才算可用，
@@ -147,6 +147,6 @@ class GitHubReleaseSource(
     }
 
     private companion object {
-        const val API_URL = "https://api.github.com/repos/nuking303/DPcar/releases?per_page=30"
+        const val API_URL = "https://api.github.com/repos/Dyllyn730/DpCar/releases?per_page=30"
     }
 }
