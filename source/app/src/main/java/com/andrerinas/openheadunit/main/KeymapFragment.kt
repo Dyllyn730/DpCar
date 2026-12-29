@@ -43,6 +43,13 @@ class KeymapFragment : Fragment(), MainActivity.KeyListener {
     private var assignTargetCode = KeyEvent.KEYCODE_UNKNOWN
     private var assignDialog: androidx.appcompat.app.AlertDialog? = null
 
+    /** 录入用的媒体会话；只在页面可见期间存在，见 [startCaptureSession]。 */
+    private var captureSession: android.media.session.MediaSession? = null
+
+    private companion object {
+        const val CAPTURE_SESSION_TAG = "DPcarKeyCapture"
+    }
+
     data class KeymapItem(val nameResId: Int, val keyCode: Int)
 
     private val keyList = listOf(
@@ -246,11 +253,97 @@ class KeymapFragment : Fragment(), MainActivity.KeyListener {
         val filter = IntentFilters.keyEvent
         filter.addAction("com.andrerinas.openheadunit.DEBUG_KEY")
         ContextCompat.registerReceiver(requireContext(), keyCodeReceiver, filter, ContextCompat.RECEIVER_NOT_EXPORTED)
+        startCaptureSession()
     }
 
     override fun onPause() {
+        stopCaptureSession()
         super.onPause()
         context?.unregisterReceiver(keyCodeReceiver)
+    }
+
+    /**
+     * 录入期间接管媒体键（2026-12-29）。
+     *
+     * 多数车机把方向盘上的播放/暂停/切歌派给"最近活跃的 MediaSession"，而不是前台窗口的
+     * [KeyEvent]。原来只有投屏中才建会话（[com.andrerinas.openheadunit.connection.SteeringWheelKeyForwarder]
+     * 要求 ICCOA 会话在线、HiCar 的 `MediaKeys` 要求按键就绪 + 媒体焦点），在设置页录入时本应用
+     * 没有任何会话，按键被系统或车机自带应用吃掉，键位页完全收不到。
+     *
+     * 这里在页面可见期间临时建一个只用于录入的会话，收到按键直接喂给 [onKeyEvent]；离开页面立即
+     * 释放，把按键还给原来的持有者（投屏中的转发会话仍然 active，系统会退回给它）。
+     */
+    private fun startCaptureSession() {
+        if (android.os.Build.VERSION.SDK_INT < android.os.Build.VERSION_CODES.LOLLIPOP) return
+        if (captureSession != null) return
+        try {
+            val session = android.media.session.MediaSession(
+                requireContext().applicationContext, CAPTURE_SESSION_TAG
+            )
+            @Suppress("DEPRECATION") // API 26+ 忽略；21..25 需要它才会收到媒体键
+            session.setFlags(
+                android.media.session.MediaSession.FLAG_HANDLES_MEDIA_BUTTONS or
+                        android.media.session.MediaSession.FLAG_HANDLES_TRANSPORT_CONTROLS
+            )
+            session.setCallback(object : android.media.session.MediaSession.Callback() {
+                override fun onMediaButtonEvent(mediaButtonIntent: Intent): Boolean {
+                    val event = extractKeyEvent(mediaButtonIntent)
+                        ?: return super.onMediaButtonEvent(mediaButtonIntent)
+                    AppLog.i(
+                        "Keymap: 媒体会话捕获 keyCode=${event.keyCode} action=${event.action} " +
+                                "repeat=${event.repeatCount}"
+                    )
+                    onKeyEvent(event)
+                    // 录入期间一律吃掉，别让系统或车机应用再响应一次。
+                    return true
+                }
+            })
+            // 声明 STATE_PLAYING 才会成为"最近活跃会话"，系统据此把方向盘媒体键派过来。
+            session.setPlaybackState(
+                android.media.session.PlaybackState.Builder()
+                    .setState(
+                        android.media.session.PlaybackState.STATE_PLAYING,
+                        android.media.session.PlaybackState.PLAYBACK_POSITION_UNKNOWN,
+                        1.0f
+                    )
+                    .setActions(
+                        android.media.session.PlaybackState.ACTION_PLAY or
+                                android.media.session.PlaybackState.ACTION_PAUSE or
+                                android.media.session.PlaybackState.ACTION_PLAY_PAUSE or
+                                android.media.session.PlaybackState.ACTION_SKIP_TO_NEXT or
+                                android.media.session.PlaybackState.ACTION_SKIP_TO_PREVIOUS or
+                                android.media.session.PlaybackState.ACTION_STOP
+                    )
+                    .build()
+            )
+            session.isActive = true
+            captureSession = session
+            AppLog.i("Keymap: 录入用媒体会话已建立（页面可见期间接管媒体键）")
+        } catch (t: Throwable) {
+            AppLog.w("Keymap: 录入用媒体会话建立失败: $t")
+            captureSession = null
+        }
+    }
+
+    private fun stopCaptureSession() {
+        try {
+            captureSession?.let {
+                it.isActive = false
+                it.release()
+            }
+        } catch (t: Throwable) {
+            AppLog.v("Keymap: 录入用媒体会话释放异常: $t")
+        }
+        captureSession = null
+    }
+
+    private fun extractKeyEvent(intent: Intent): KeyEvent? {
+        return if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.TIRAMISU) {
+            intent.getParcelableExtra(Intent.EXTRA_KEY_EVENT, KeyEvent::class.java)
+        } else {
+            @Suppress("DEPRECATION")
+            intent.getParcelableExtra(Intent.EXTRA_KEY_EVENT)
+        }
     }
 
     override fun onAttach(context: Context) {

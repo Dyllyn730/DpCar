@@ -349,6 +349,14 @@
             <intent-filter android:priority="1000">
                 <action android:name="android.intent.action.MEDIA_BUTTON" />
                 <action android:name="hy.intent.action.MEDIA_BUTTON" />
+                <!-- 下面 6 个 CarKeyReceiver.ACTIONS 里早有解析逻辑，但 manifest 漏注册，
+                     车机发这些 action 时根本到不了接收器（死代码）。补齐。 -->
+                <action android:name="geely.intent.action.MEDIA_BUTTON" />
+                <action android:name="ecarx.intent.action.MEDIA_BUTTON" />
+                <action android:name="com.ecarx.intent.action.MEDIA_BUTTON" />
+                <action android:name="com.geely.intent.action.MEDIA_BUTTON" />
+                <action android:name="com.ecarx.media.action.KEY_EVENT" />
+                <action android:name="com.geely.car.media.action.KEY_EVENT" />
                 <action android:name="com.nwd.action.ACTION_KEY_VALUE" />
                 <action android:name="com.microntek.irkeyUp" />
                 <action android:name="com.microntek.irkeyDown" />
