@@ -368,7 +368,7 @@ class ConnectionController(context: Context) {
                 bluetoothAddress = bluetooth.address,
                 localIp = CAR_IP,
                 controlPort = port,
-                display = display.withClarity(clarity),
+                display = display.withClarity(clarity, settings.uiScalePercent),
                 authEnvelopeVersion = identity.authEnvelopeVersion,
                 trustStore = trustStore,
                 touchInput = true,

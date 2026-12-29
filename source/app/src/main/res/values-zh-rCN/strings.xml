@@ -236,6 +236,9 @@
     <string name="cast_dpi_quick">投屏 DPI（点击调整）</string>
     <string name="cast_hevc">H.265（HEVC）视频编码</string>
     <string name="cast_hevc_description">请求手机使用 H.265：同画质更省带宽。车机解码吃力时可关闭（回到 H.264）。重启应用后生效。</string>
+    <string name="hicar_ui_scale">投屏界面大小（HiCar）</string>
+    <string name="hicar_ui_scale_description">手机界面投到车机上的大小。100% 以下一屏放得下更多内容；125% / 150% 把图标和文字放大（优先只提声明 DPI、画布保持原生，画面不拉伸不发糊）。下次连接后生效。</string>
+    <string name="hicar_ui_scale_saved">已保存，下次连接后生效。</string>
     <string name="save">保存</string>
     <string name="save_and_restart">保存 (需要重新连接)</string>
     <string name="add_new">加入新的</string>

@@ -45,13 +45,28 @@ enum class VideoClarity(
 
 /**
  * 按清晰度定声明的码率，其余参数不变。「标准」不改动：原来声明了什么就是什么（现在的画布计算不声明码率）。
+ *
+ * [uiScalePercent] 是设置里的「界面大小」：放大档（125% / 150%）界面元素变大、细节更多，同样的码率会显得糊，
+ * 所以放大档有保底码率（见 [minimumBitrateForUiScale]）。用户手动选了更高的档位时不压回去（取两者里大的）。
  */
-fun DisplaySettings.withClarity(clarity: VideoClarity): DisplaySettings = DisplaySettings(
-    width = width,
-    height = height,
-    fps = fps,
-    dpi = dpi,
-    density = density,
-    gop = gop,
-    bitrate = clarity.bitrate ?: bitrate,
-)
+fun DisplaySettings.withClarity(clarity: VideoClarity, uiScalePercent: Int = DisplayPlan.DEFAULT_UI_SCALE): DisplaySettings =
+    DisplaySettings(
+        width = width,
+        height = height,
+        fps = fps,
+        dpi = dpi,
+        density = density,
+        gop = gop,
+        bitrate = listOfNotNull(clarity.bitrate, minimumBitrateForUiScale(uiScalePercent), bitrate).maxOrNull(),
+    )
+
+/**
+ * 放大档的保底码率（bit/s）：界面元素按 1.25 / 1.5 倍排版后，同样的码率摊到每个细节上的比特变少，画面发糊。
+ * 只对大于 100% 的档位生效；缩小档和 100% 返回 null（不声明，由清晰度档位决定）。
+ * 上限按实测手机能吃到的 15 Mbps 定，不设更高。
+ */
+fun minimumBitrateForUiScale(uiScalePercent: Int): Int? = when {
+    uiScalePercent >= 150 -> 15_000_000
+    uiScalePercent >= 125 -> 12_000_000
+    else -> null
+}

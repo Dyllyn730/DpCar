@@ -48,6 +48,8 @@ import com.andrerinas.openheadunit.utils.AppPermissions
 import com.andrerinas.openheadunit.utils.DialogUtils
 import com.qplay.app.floating.FloatingBallService
 import com.qplay.app.update.UpdatePromptController
+import com.qplay.hicar.AppSettings
+import com.qplay.hicar.DisplayPlan
 import com.google.android.material.appbar.MaterialToolbar
 import com.google.android.material.button.MaterialButton
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
@@ -1455,6 +1457,31 @@ class SettingsFragment : Fragment() {
                 pendingCastHevc = isChecked
                 checkChanges()
                 updateSettingsList()
+            }
+        ))
+
+        // ---- HiCar 投屏界面大小（含 125% / 150% 放大档）----
+        // 走 HiCar 自己的 AppSettings（连接开始时读定），不属于本页的 pending 体系，选完直接存，下次连接生效。
+        items.add(SettingItem.SettingEntry(
+            stableId = "hicarUiScale",
+            nameResId = R.string.hicar_ui_scale,
+            value = "${AppSettings(requireContext()).uiScalePercent}%",
+            searchKeywords = "界面大小 投屏缩放 放大 125 150 ui scale hicar",
+            descriptionResId = R.string.hicar_ui_scale_description,
+            onClick = { _ ->
+                val appSettings = AppSettings(requireContext())
+                val options = DisplayPlan.UI_SCALE_CHOICES
+                val labels = options.map { "$it%" }.toTypedArray()
+                val current = options.indexOf(appSettings.uiScalePercent).coerceAtLeast(0)
+                MaterialAlertDialogBuilder(requireContext(), R.style.DarkAlertDialog)
+                    .setTitle(R.string.hicar_ui_scale)
+                    .setSingleChoiceItems(labels, current) { dialog, which ->
+                        appSettings.uiScalePercent = options[which]
+                        dialog.dismiss()
+                        updateSettingsList()
+                        Toast.makeText(requireContext(), R.string.hicar_ui_scale_saved, Toast.LENGTH_SHORT).show()
+                    }
+                    .show()
             }
         ))
 

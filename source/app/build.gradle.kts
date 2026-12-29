@@ -1556,7 +1556,15 @@ fun rewriteWithD8(patched: ByteArray): ByteArray {
     }
 }
 
-val sdkDexBytes: ByteArray = if (sdkDex.exists()) rewriteWithD8(patchSdkDex(sdkDex.readBytes())) else ByteArray(0)
+// `-PskipSdkPatch=true`：libs/icar-sdk.dex 已经是打过补丁、D8 重写过的成品（从官方 release APK 里取出的那份），
+// 再跑一遍 patchSdkDex 会因为找不到 Ljava/util/Base64; 而中止，直接原样注入。
+val skipSdkPatch = project.findProperty("skipSdkPatch")?.toString()?.toBoolean() ?: false
+
+val sdkDexBytes: ByteArray = when {
+    !sdkDex.exists() -> ByteArray(0)
+    skipSdkPatch -> sdkDex.readBytes()
+    else -> rewriteWithD8(patchSdkDex(sdkDex.readBytes()))
+}
 
 val injectIccoaDex = tasks.register("injectIccoaDex") {
     group = "build"

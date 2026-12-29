@@ -545,7 +545,7 @@ class WirelessController(
             WirelessReceiverConfig(
                 identity = identity,
                 bluetoothAddress = address,
-                display = display.withClarity(clarity),
+                display = display.withClarity(clarity, settings.uiScalePercent),
                 trustStore = trustStore,
                 supportsUsb = true,
                 touchInput = true,
