@@ -1170,14 +1170,16 @@ class SettingsFragment : Fragment() {
             onClick = { showResolutionDialog() }
         ))
 
-        // ---- HiCar 投屏界面大小（含 125% / 150% 放大档）----
+        // ---- HiCar 缩放尺寸（含 125% / 150% 放大档）----
         // 放在「图形」分组、紧跟分辨率：它决定的是手机界面投到车机上多大，和画布尺寸是一回事。
+        // 只作用于 HiCar 链路（有线 ConnectionController / 无线 WirelessController 都走 DisplayPlan.resolve）；
+        // CarLink 走「投屏逻辑 DPI」，CarLife+ / CarPlay 各有自己的画面设置，都不受这一项影响。
         // 走 HiCar 自己的 AppSettings（连接开始时读定），不属于本页的 pending 体系，选完直接存，下次连接生效。
         items.add(SettingItem.SettingEntry(
             stableId = "hicarUiScale",
             nameResId = R.string.hicar_ui_scale,
             value = "${AppSettings(requireContext()).uiScalePercent}%",
-            searchKeywords = "界面大小 投屏缩放 放大 125 150 ui scale hicar",
+            searchKeywords = "缩放尺寸 界面大小 投屏缩放 放大 125 150 ui scale hicar",
             descriptionResId = R.string.hicar_ui_scale_description,
             onClick = { _ ->
                 val appSettings = AppSettings(requireContext())
